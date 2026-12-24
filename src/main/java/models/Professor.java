@@ -1,3 +1,5 @@
+package models;
+
 public class Professor {
     private int id;
     private String firstName;
@@ -37,7 +39,7 @@ public class Professor {
 
     @Override
     public String toString() {
-        return "Professor{" +
+        return "models.Professor{" +
                 "id=" + id +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
