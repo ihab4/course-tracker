@@ -1,26 +1,18 @@
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.sql.ResultSet;
 
-import io.github.cdimascio.dotenv.Dotenv;
+import config.DatabaseConfig;
 
 
 public class Main {
     public static List<Professor> getAllProfs() throws ClassNotFoundException, SQLException {
         List<Professor> profs = new ArrayList<>();
-        Class.forName("com.mysql.jdbc.Driver");
 
-        Dotenv dotenv = Dotenv.load();
-
-        String dbUrl = dotenv.get("DB_URL");
-        String username = dotenv.get("DB_USERNAME");
-        String password = dotenv.get("DB_PASSWORD");
-
-        Connection conn = DriverManager.getConnection(dbUrl, username, password);
+        Connection conn = DatabaseConfig.getConnection();
         PreparedStatement ps = conn.prepareStatement("SELECT * FROM PROFESSOR");
         ResultSet rs = ps.executeQuery();
         while(rs.next()){
