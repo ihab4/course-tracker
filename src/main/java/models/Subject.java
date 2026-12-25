@@ -4,16 +4,16 @@ public class Subject {
     private int id;
     private String name;
     private int planned;
-    private Professor professor;
+    private int professorId;
 
     public Subject() {
     }
 
-    public Subject(int id, String name, int planned, Professor professor) {
+    public Subject(int id, String name, int planned, int professorId) {
         this.id = id;
         this.name = name;
         this.planned = planned;
-        this.professor = professor;
+        this.professorId = professorId;
     }
 
     public int getId() {
@@ -40,12 +40,12 @@ public class Subject {
         this.planned = planned;
     }
 
-    public Professor getProfessor() {
-        return professor;
+    public int getProfessorId() {
+        return professorId;
     }
 
-    public void setProfessor(Professor professor) {
-        this.professor = professor;
+    public void setProfessorId(int professorId) {
+        this.professorId = professorId;
     }
 
     @Override
@@ -54,7 +54,7 @@ public class Subject {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", planned=" + planned +
-                ", professor=" + professor +
+                ", professor=" + professorId +
                 '}';
     }
 }

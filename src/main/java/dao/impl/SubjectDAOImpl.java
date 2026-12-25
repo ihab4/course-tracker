@@ -24,7 +24,13 @@ public class SubjectDAOImpl implements SubjectDAO {
     }
 
     @Override
-    public Subject findById(int id) {
+    public Subject findById(int id) throws SQLException {
+        PreparedStatement ps = conn.prepareStatement("SELECT * FROM MODULE WHERE id_module=?");
+        ps.setInt(1,1);
+        ResultSet rs = ps.executeQuery();
+        rs.next();
+        System.out.println(rs.getString("name"));
+
         return new Subject();
     }
 
@@ -38,7 +44,8 @@ public class SubjectDAOImpl implements SubjectDAO {
             Subject m = new Subject();
             m.setId(rs.getInt("id_module"));
             m.setName(rs.getString("name"));
-            m.setPlanned(rs.getInt("planned"));
+            m.setPlanned(rs.getInt("planned_sessions"));
+            m.setProfessorId(rs.getInt("id_professor"));
             subjects.add(m);
         }
         return subjects;
