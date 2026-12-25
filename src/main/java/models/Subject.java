@@ -1,15 +1,15 @@
 package models;
 
-public class Module {
+public class Subject {
     private int id;
     private String name;
     private int planned;
     private Professor professor;
 
-    public Module() {
+    public Subject() {
     }
 
-    public Module(int id, String name, int planned, Professor professor) {
+    public Subject(int id, String name, int planned, Professor professor) {
         this.id = id;
         this.name = name;
         this.planned = planned;

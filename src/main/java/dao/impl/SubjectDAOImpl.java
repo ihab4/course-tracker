@@ -1,8 +1,8 @@
 package dao.impl;
 
 import config.DatabaseConfig;
-import dao.ModuleDAO;
-import models.Module;
+import dao.SubjectDAO;
+import models.Subject;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,41 +11,41 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ModuleDAOImpl implements ModuleDAO {
+public class SubjectDAOImpl implements SubjectDAO {
 
-    public ModuleDAOImpl() throws SQLException, ClassNotFoundException {
+    public SubjectDAOImpl() throws SQLException, ClassNotFoundException {
     }
 
     Connection conn = DatabaseConfig.getConnection();
 
     @Override
-    public void save(Module module) {
+    public void save(Subject subject) {
         System.out.println("saved");
     }
 
     @Override
-    public Module findById(int id) {
-        return new Module();
+    public Subject findById(int id) {
+        return new Subject();
     }
 
     @Override
-    public List<Module> findAll() throws ClassNotFoundException, SQLException {
-        List<Module> modules = new ArrayList<>();
+    public List<Subject> findAll() throws ClassNotFoundException, SQLException {
+        List<Subject> subjects = new ArrayList<>();
         PreparedStatement ps = conn.prepareStatement("SELECT * FROM MODULE");
         ResultSet rs = ps.executeQuery();
 
         while(rs.next()){
-            Module m = new Module();
+            Subject m = new Subject();
             m.setId(rs.getInt("id_module"));
             m.setName(rs.getString("name"));
             m.setPlanned(rs.getInt("planned"));
-            modules.add(m);
+            subjects.add(m);
         }
-        return modules;
+        return subjects;
     }
 
     @Override
-    public boolean update(Module module) {
+    public boolean update(Subject subject) {
         return false;
     }
 
