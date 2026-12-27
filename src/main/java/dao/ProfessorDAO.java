@@ -12,6 +12,6 @@ public interface ProfessorDAO {
     Professor findById(int id) throws SQLException;
     List<Professor> findAll() throws ClassNotFoundException, SQLException;
     boolean update(Professor professor) throws SQLException;
-    boolean delete(int id);
+    boolean delete(int id) throws SQLException;
 
 }

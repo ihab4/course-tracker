@@ -10,7 +10,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class ProfessorDAOImpl implements ProfessorDAO {
 
@@ -68,7 +67,10 @@ public class ProfessorDAOImpl implements ProfessorDAO {
     }
 
     @Override
-    public boolean delete(int id){
-        return false;
+    public boolean delete(int id) throws SQLException {
+        PreparedStatement ps = conn.prepareStatement("DELETE FROM PROFESSOR WHERE id_professor=?");
+        ps.setInt(1,id);
+        ps.executeUpdate();
+        return true;
     }
 }

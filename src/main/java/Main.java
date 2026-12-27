@@ -30,14 +30,14 @@ public class Main {
         System.out.println(subjects);
         System.out.println(sessions);
 
-
+/*
         Professor prof1 = new Professor();
 
         prof1.setFirstName("jon");
         prof1.setLastName("snow");
         profImpl.save(prof1);
 
-/*
+
         Professor prof2 = profImpl.findById(8);
         System.out.println(prof2);
         prof2.setLastName("targaryen");
@@ -45,6 +45,7 @@ public class Main {
         profImpl.update(prof2);
 
  */
+        profImpl.delete(9);
 
 
 
