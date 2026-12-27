@@ -20,13 +20,24 @@ public class ProfessorDAOImpl implements ProfessorDAO {
     Connection conn = DatabaseConfig.getConnection();
 
     @Override
-    public void save(Professor professor){
-        System.out.println("saved");
+    public void save(Professor professor) throws SQLException {
+        PreparedStatement ps = conn.prepareStatement("INSERT INTO PROFESSOR (first_name, last_name) " +
+                "values (?,?)");
+        ps.setString(1,professor.getFirstName());
+        ps.setString(2,professor.getLastName());
+        ps.executeUpdate();
     }
 
     @Override
-    public Optional<Professor> findById(int id){
-        return Optional.empty();
+    public Professor findById(int id) throws SQLException {
+        PreparedStatement ps = conn.prepareStatement("SELECT * FROM PROFESSOR WHERE id_professor=?");
+        ps.setInt(1,id);
+        ResultSet rs = ps.executeQuery();
+        rs.next();
+        Professor p = new Professor(rs.getInt("id_professor"),
+                rs.getString("first_name"),
+                rs.getString("last_name"));
+        return p;
     }
 
     @Override
@@ -45,8 +56,15 @@ public class ProfessorDAOImpl implements ProfessorDAO {
     }
 
     @Override
-    public boolean update(Professor professor){
+    public boolean update(Professor professor) throws SQLException {
+        PreparedStatement ps = conn.prepareStatement("UPDATE PROFESSOR SET first_name=?, last_name=?" +
+                "WHERE id_professor=?");
+        ps.setString(1,professor.getFirstName());
+        ps.setString(2,professor.getLastName());
+        ps.setInt(3,professor.getId());
+        ps.executeUpdate();
         return false;
+
     }
 
     @Override

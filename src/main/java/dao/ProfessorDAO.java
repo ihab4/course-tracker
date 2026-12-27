@@ -8,10 +8,10 @@ import java.util.Optional;
 
 
 public interface ProfessorDAO {
-    void save(Professor professor);
-    Optional<Professor> findById(int id);
+    void save(Professor professor) throws SQLException;
+    Professor findById(int id) throws SQLException;
     List<Professor> findAll() throws ClassNotFoundException, SQLException;
-    boolean update(Professor professor);
+    boolean update(Professor professor) throws SQLException;
     boolean delete(int id);
 
 }
