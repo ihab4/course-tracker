@@ -52,12 +52,12 @@ public class SessionDAOImpl implements SessionDAO {
     }
 
     @Override
-    public boolean update(Session session) {
-        return false;
+    public void update(Session session) {
+
     }
 
     @Override
-    public boolean delete(int id) {
-        return false;
+    public void delete(int id) {
+
     }
 }

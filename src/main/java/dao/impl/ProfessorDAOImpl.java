@@ -55,22 +55,19 @@ public class ProfessorDAOImpl implements ProfessorDAO {
     }
 
     @Override
-    public boolean update(Professor professor) throws SQLException {
+    public void update(Professor professor) throws SQLException {
         PreparedStatement ps = conn.prepareStatement("UPDATE PROFESSOR SET first_name=?, last_name=?" +
                 "WHERE id_professor=?");
         ps.setString(1,professor.getFirstName());
         ps.setString(2,professor.getLastName());
         ps.setInt(3,professor.getId());
         ps.executeUpdate();
-        return false;
-
     }
 
     @Override
-    public boolean delete(int id) throws SQLException {
+    public void delete(int id) throws SQLException {
         PreparedStatement ps = conn.prepareStatement("DELETE FROM PROFESSOR WHERE id_professor=?");
         ps.setInt(1,id);
         ps.executeUpdate();
-        return true;
     }
 }

@@ -9,7 +9,7 @@ public interface SessionDAO {
     void save(Session session);
     Session findById(int id) throws SQLException;
     List<Session> findAll() throws SQLException, ClassNotFoundException;
-    boolean update(Session session);
-    boolean delete(int id);
+    void update(Session session);
+    void delete(int id);
 
 }

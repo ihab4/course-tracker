@@ -52,12 +52,11 @@ public class SubjectDAOImpl implements SubjectDAO {
     }
 
     @Override
-    public boolean update(Subject subject) {
-        return false;
+    public void update(Subject subject) {
+
     }
 
     @Override
-    public boolean delete(int id) {
-        return false;
+    public void delete(int id) {
     }
 }
