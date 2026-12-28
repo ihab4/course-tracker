@@ -26,6 +26,15 @@ public class Main {
 
         subImpl.findById(1);
 
+        System.out.println("find by id");
+        try{
+            Professor p = profImpl.findById(9);
+            System.out.println(p);
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+
+
         System.out.println(allprofs);
         System.out.println(subjects);
         System.out.println(sessions);
@@ -45,7 +54,8 @@ public class Main {
         profImpl.update(prof2);
 
  */
-        profImpl.delete(9);
+
+
 
 
 
