@@ -1,15 +1,11 @@
 package dao;
 
-import models.Subject;
-
-import java.sql.SQLException;
 import java.util.List;
 
-public interface SubjectDAO {
+public interface SubjectDAO <Subject,Integer> extends Dao <Subject,Integer> {
     void save(Subject subject);
-    Subject findById(int id) throws SQLException;
-    List<Subject> findAll() throws ClassNotFoundException, SQLException;
     void update(Subject subject);
-    void delete(int id);
-
+    void delete(Subject subject);
+    Subject findById(Integer id);
+    List<Subject> findAll();
 }
