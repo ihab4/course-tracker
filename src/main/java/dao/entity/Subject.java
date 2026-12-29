@@ -1,4 +1,4 @@
-package models;
+package dao.entity;
 
 public class Subject {
     private int id;
